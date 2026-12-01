@@ -12,20 +12,22 @@ overrides:
   undici: "^7.30.1"
   # eslint の系が引く minimatch: <11.0.1 の medium（GHSA-g3hv-75wg-m249）。修正版は 11 系だけ。
   # glob 10・11 は minimatch 11 と組めないので、全体ではなく eslint の系の親に限って上げる
-  "eslint>minimatch": "^11.0.1"
-  "@eslint/config-array>minimatch": "^11.0.1"
-  "@typescript-eslint/typescript-estree>minimatch": "^11.0.1"
+  # minimatch: >=11.0.0 <=11.0.6 の high（GHSA-cf2h-pxjq-68xw）。11.0.7 で修正。11 系のまま下限を上げる
+  "eslint>minimatch": "^11.0.7"
+  "@eslint/config-array>minimatch": "^11.0.7"
+  "@typescript-eslint/typescript-estree>minimatch": "^11.0.7"
   # glob: >=9.0.0 <=14.0.1 の medium（GHSA-3g3m-2fjr-6pw4）。親が使う API（globSync・hasMagic）は
   # 14 にもあるので、親に限って 14 へ上げる（14 は minimatch 11 を引く）
-  "workbox-build>glob": "^14.0.2"
-  "js-beautify>glob": "^14.0.2"
+  # glob: >=13.0.5 <=14.0.5 の medium（GHSA-qxr8-q827-836c）。14.0.6 で修正。14 系のまま下限を上げる
+  "workbox-build>glob": "^14.0.6"
+  "js-beautify>glob": "^14.0.6"
   # 上の minimatch: "^9.0.7" が glob 14 の minimatch まで 9 系へ寄せるので、glob 14 の下は 11 系へ戻す。
   # glob 10・11 は minimatch 11 と組めないので、親の版を 14 に限る
-  "glob@14>minimatch": "^11.0.1"
+  "glob@14>minimatch": "^11.0.7"
   # js-beautify > editorconfig と workbox-build > … > jake > filelist が引く minimatch 9 系も同じ勧告に当たる。
   # editorconfig は Minimatch#match、filelist は minimatch.match() だけを使い、どちらも 11 系にある
-  "editorconfig>minimatch": "^11.0.1"
-  "filelist>minimatch": "^11.0.1"
+  "editorconfig>minimatch": "^11.0.7"
+  "filelist>minimatch": "^11.0.7"
   # cheerio（pwa-asset-generator 経由）が引く encoding-sniffer 0.2.1 は whatwg-encoding 3.1.1
   # （非推奨・@exodus/bytes への置換を指示）を引く。encoding-sniffer 1.0.2 は @exodus/bytes を使い、
   # export（decodeBuffer / DecodeStream / getEncoding）と SnifferOptions の形は 0.2.1 と同一
@@ -33,3 +35,13 @@ overrides:
   # だけであり Node も CI の 22 / 24 の範囲に収まる。メジャー更新なので、使う親である
   # cheerio 1.2.0 の経路に限る。cheerio は ^0.2.1 に留まるため上流待ち（cheeriojs/cheerio#4977）。
   "cheerio@1.2.0>encoding-sniffer": "^1.0.2"
+  # cross-spawn: >=7.0.0 <7.1.0 の critical（GHSA-ghv9-86vm-4v8m）。7.1.0 で修正。
+  # 親はどれも ^7 を宣言するので、親に限って 7 系のまま下限を上げる
+  "eslint>cross-spawn": "^7.1.0"
+  "cross-env>cross-spawn": "^7.1.0"
+  # ws: >=8.0.0 <8.23.0 の high（GHSA-37g9-w4hg-h9qr）。8.23.0 で修正。
+  # 親は ^8 を宣言するので、親に限って 8 系のまま下限を上げる
+  "puppeteer-core>ws": "^8.23.0"
+  # terser: >=5.0.0 <5.51.3 の medium（GHSA-6jpm-p5cq-9q44）。5.51.3 で修正。
+  # 親は ^5 を宣言するので、親に限って 5 系のまま下限を上げる
+  "@rollup/plugin-terser>terser": "^5.51.3"
