@@ -45,3 +45,14 @@ overrides:
   # terser: >=5.0.0 <5.51.3 の medium（GHSA-6jpm-p5cq-9q44）。5.51.3 で修正。
   # 親は ^5 を宣言するので、親に限って 5 系のまま下限を上げる
   "@rollup/plugin-terser>terser": "^5.51.3"
+  # css-what: >=3.0.0 <8.1.0 の medium（GHSA-4x64-245j-54h4）。修正版は 8.1.0 からで、8 系は ESM 専用・Node >=20.19.0。
+  # pwa-asset-generator > cheerio 1.2.0（最新）> cheerio-select・css-select の系だけが引き、上流は 6 系に留まる。
+  # 両者が使う parse・isTraversal・SelectorType・AttributeAction は 8 系にもあり、enum の値も同じ。
+  # 8.1.0 は先頭が { } @ ( の名前を拒むようになったが、使うセレクタ（pwa-asset-generator の固定のセレクタと
+  # css-select の aliases）の parse の出力は 6 系と同じ。pwa-asset-generator は ESM なので ESM の build を通り、
+  # CJS の側も Node 22 / 24 は require(esm) で読める。assets の script の HTML 書き換え
+  # （pwa-asset-generator の meta の処理）が 6 系と同じ出力になることを確かめて、親に限って上げる。
+  # 同じ系の domutils（>=3.1.0 <=4.0.2 の medium、GHSA-qx47-vpjg-465w、修正版は 4.1.0）は、4 系が isTag などを
+  # 外していて cheerio-select 2.1.0 が動かなくなるため上げない（cheerio の次の版待ち）
+  "cheerio-select@2.1.0>css-what": "^8.1.0"
+  "css-select@5>css-what": "^8.1.0"
